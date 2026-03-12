@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CRUD App</title>
+<style>
+body{
+font-family: Arial;
+background:#f4f4f4;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:20px;
+width:400px;
+margin:auto;
+box-shadow:0 0 10px gray;
+}
+
+input{
+width:100%;
+padding:8px;
+margin:5px 0;
+}
+
+button{
+padding:8px 15px;
+margin-top:10px;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+table,th,td{
+border:1px solid black;
+padding:8px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>CRUD Application</h2>
+<h4>this is CRUD task management application where users can add,edit,and delete tasks.</h4>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="email" id="email" placeholder="Enter Email">
+
+<button onclick="addUser()">Add</button>
+
+<table id="table">
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Action</th>
+</tr>
+</table>
+
+</div>
+
+<script>
+
+function addUser(){
+
+let name=document.getElementById("name").value
+let email=document.getElementById("email").value
+
+let table=document.getElementById("table")
+
+let row=table.insertRow()
+
+let cell1=row.insertCell(0)
+let cell2=row.insertCell(1)
+let cell3=row.insertCell(2)
+
+cell1.innerHTML=name
+cell2.innerHTML=email
+
+cell3.innerHTML=`
+<button onclick="editRow(this)">Edit</button>
+<button onclick="deleteRow(this)">Delete</button>
+`
+
+}
+
+function deleteRow(btn){
+let row=btn.parentNode.parentNode
+row.remove()
+}
+
+function editRow(btn){
+
+let row=btn.parentNode.parentNode
+
+let name=row.cells[0].innerHTML
+let email=row.cells[1].innerHTML
+
+document.getElementById("name").value=name
+document.getElementById("email").value=email
+
+row.remove()
+
+}
+
+</script>
+
+</body>
+</html>
